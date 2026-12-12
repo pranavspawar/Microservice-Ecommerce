@@ -1,0 +1,29 @@
+name: Ci microservice 
+
+on : 
+    push:
+        branches:
+            - checkoutservice
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: git checkout
+              uses: actions/checkout@v6
+
+            - name: set go version
+              uses: actions/setup-go@v4
+              with:
+                go-version: 1.19
+                cache: true
+                cache-dependency-path: go.sum 
+
+            - name: Run golangci-lint
+              uses: golangci/golangci-lint-action@v7
+              with:
+                version: latest
+
+            - name: Run Go tests
+              run: go test ./...
+           
