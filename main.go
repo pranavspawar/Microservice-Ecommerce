@@ -1,4 +1,4 @@
-# Demo
+# Demo code for the Google Cloud Platform microservices demo.	
 package main
 
 import (
